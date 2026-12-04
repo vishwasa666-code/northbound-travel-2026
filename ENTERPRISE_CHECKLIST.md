@@ -1,0 +1,14 @@
+# DAT501 — Northbound Travel: acceptance checklist
+This revision is a candidate, not a certified submission. Do not report tests as passed until actually run.
+
+## Launch with PostgreSQL
+Install Python 3.11/3.12, Node.js 20/22 and PostgreSQL 16 (or Docker Desktop). Copy `.env.example` to `.env`, generate a unique Django secret, choose a PostgreSQL password and set the privacy contact to an approved operator address. Create the configured database/user using pgAdmin, or run `docker compose up -d db` with the same settings. Start `START_NORTHBOUND.bat`, create admin using `CREATE_ADMIN.bat`, then run `VERIFY_ASSIGNMENT.bat`. Without PostgreSQL settings the existing launcher uses SQLite; that is a demo only, not proof of the required PostgreSQL deployment.
+
+## Faculty rubric
+- Report (3): existing eight-chapter Word/PDF report is retained for reference, NOT updated or certified. Update diagrams, screenshots, DDL, data dictionary, API specs, audit evidence and appendices to match final code. New tables: core_wishlist (unique user/package FK pair), core_feedback (user FK and rating check), core_auditevent (actor FK, department, record ID, action, timestamp). New API: GET/POST /api/wishlist/, DELETE /api/wishlist/{package_id}/, GET/POST /api/feedback/. Status changes create audit events. Do not claim unrun tests passed.
+- Database (2): verify PostgreSQL migrations, foreign keys, 3NF, constraints, round-trip CRUD. Current source has normalized entity tables, but a complete 3NF audit and PostgreSQL evidence remain outstanding.
+- Five pages (3): manually verify public landing, authenticated dashboard, booking form, departmental ledger, record dossier. Check all routes, mobile view and three-click workflow. Test all four departments: packages, flights, hotels, visas. Catalog CRUD is available through Django admin; department API currently supports booking read/status updates, not arbitrary full CRUD. Public catalog is deliberately public; verify this interpretation with faculty.
+- Security (2): run automated tests and verify CSRF, RBAC, password hashing, CORS, XSS escaping, secret isolation, private visa document access, 403/404/error boundary. Audit log covers department status changes only. Privacy request workflow exists; confirm operator processes and retention policy, contact, and consent notice. Legal compliance is not certified.
+
+## Extra travel tools
+Wishlist and feedback now persist in the authenticated user's database records. Rental remains a price estimator, not live booking; itinerary planner is rule-based; fares are sample inventory; bundles compare separate reservations. No live ticketing, payment gateway or real visa processing. The new frontend and backend have not been run in the build environment because dependencies are missing. Python syntax and ZIP integrity checks are not runtime tests.

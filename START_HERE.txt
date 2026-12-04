@@ -1,0 +1,9 @@
+NORTHBOUND TRAVEL 2026 EDITION
+
+Extract into a NEW folder. Do not merge with the old project.
+Run START_NORTHBOUND.bat from VS Code or Explorer. Keep both server windows open.
+Customer website: http://127.0.0.1:5174/
+Admin: http://127.0.0.1:8001/admin/
+Run CREATE_ADMIN.bat to create an admin in the new database.
+Existing SQLite records are not included. To retain them, copy db.sqlite3 from your old project while both servers are stopped, BEFORE running setup. Back it up first. For PostgreSQL, configure your own .env.
+This version uses local demo inventory, not live KAYAK services.

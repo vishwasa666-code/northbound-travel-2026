@@ -1,0 +1,3 @@
+{% load static %}
+{% static 'img/dolomites.jpg' as fallback_photo %}
+<img class="destination-photo {{ class_name }}" src="{{ photo|default:fallback_photo }}" data-fallback="{{ fallback_photo }}" alt="" loading="lazy">

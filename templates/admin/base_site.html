@@ -1,0 +1,5 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | Northbound Travel Admin{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/northbound-admin.css' %}?v=20261129">{% endblock %}
+{% block branding %}<div id="site-name"><a class="nb-brand" href="{% url 'admin:index' %}"><span class="nb-logo">N</span><span>Northbound<span class="nb-brand-sub">TRAVEL / ADMINISTRATION / 2026 EDITION</span></span></a></div>{% endblock %}

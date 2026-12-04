@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="shell flight-page"><h1>Find the right flight. Go further.</h1><p>Search and compare flights, stays and journeys.</p><form class="flight-search-native" method="get" action="{% url 'flight_list' %}"><label>From<input name="origin" placeholder="Departure city"></label><label>To<input name="destination" placeholder="Destination city"></label><label>Depart<input name="date" type="date"></label><label>Travellers<input name="passengers" type="number" min="1" max="9" value="1"></label><button class="button">Search flights</button></form></section><section class="shell photo-hero">
+  <div class="photo-hero-copy">
+    <h1>Find your next<br>great escape.</h1>
+    <p>Explore trips with a day-by-day itinerary, then find flights and stays to make them yours.</p>
+    <form method="get" action="{% url 'package_list' %}" class="search-form">
+      <label for="journey-search">Search by city, country or trip</label>
+      <div><input id="journey-search" type="search" name="q" maxlength="100"><button class="button" type="submit">Search</button></div>
+    </form>
+  </div>
+  <span class="photo-caption">Lago di Braies, Italy</span>
+</section>
+<section class="shell featured">
+  <div class="section-heading">
+    <h2>Explore our journeys</h2>
+    <a class="text-link" href="{% url 'package_list' %}">View all journeys →</a>
+  </div>
+  <div class="cards">
+    {% for item in featured %}
+    <a class="travel-card" href="{% url 'package_detail' item.pk %}">
+      {% include 'catalog/photo.html' with class_name='card-image' photo=item.photo_url %}
+      <div class="card-body">
+        <span class="eyebrow">{{ item.place }} · {{ item.duration_days }} days</span>
+        <h3>{{ item.title }}</h3>
+        <div class="card-bottom"><span>From <strong>₹{{ item.price }}</strong> / guest</span><span>View journey →</span></div>
+      </div>
+    </a>
+    {% empty %}
+    <div class="empty">No journeys are available yet.</div>
+    {% endfor %}
+  </div>
+</section>
+<section class="shell trip-services">
+  <h2>Plan the rest of your trip</h2>
+  <div class="cards">
+    <a href="{% url 'flight_list' %}"><strong>Flights</strong><span>Compare routes and reserve seats →</span></a>
+    <a href="{% url 'hotel_list' %}"><strong>Stays</strong><span>Browse hotels and rooms →</span></a>
+    <a href="{% url 'visa_list' %}"><strong>Visa support</strong><span>Check requirements and apply →</span></a>
+  </div>
+</section>
+{% endblock %}
